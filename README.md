@@ -1,192 +1,180 @@
-# PhishGuard AI – AI-Based Phishing Website Detection System
+# 🛡️ PhishGuard AI – AI-Based Phishing Website Detection System
 
-## 1. Project Overview
+An intelligent web-based phishing detection system that uses Machine Learning to identify suspicious and potentially malicious URLs. PhishGuard AI helps users evaluate website URLs and distinguish between phishing and legitimate websites.
 
-PhishGuard AI is a machine learning-based web application designed to detect phishing websites by analyzing website URLs.
+## 📌 Project Overview
 
-Phishing websites are created to steal sensitive information such as usernames, passwords, banking details, and personal data. PhishGuard AI helps users identify potentially malicious websites before visiting them.
+Phishing attacks are a common cybersecurity threat in which attackers create fraudulent websites to steal sensitive information such as usernames, passwords, and financial details.
 
-The system uses a Random Forest machine learning algorithm to classify URLs as either **Legitimate** or **Phishing**. It also provides a user-friendly dashboard where users can scan URLs, view detection results, check phishing risk scores, and access their scan history.
+**PhishGuard AI** uses a Machine Learning classification model to analyze URL characteristics and predict whether a website is likely to be phishing or legitimate.
 
-## 2. Project Objectives
+The application provides a user-friendly interface, URL scanning, prediction results, a dashboard, and scan history.
 
-- To develop an AI-based phishing website detection system.
-- To identify suspicious URLs using machine learning.
-- To classify websites as legitimate or phishing.
-- To display phishing risk scores for scanned URLs.
-- To maintain a history of previously scanned URLs.
-- To provide a secure and user-friendly web interface.
+## ✨ Key Features
 
-## 3. Key Features
+- **User Authentication:** User registration and login.
+- **URL Detection:** Scan URLs to identify potential phishing websites.
+- **Machine Learning:** Random Forest classification model.
+- **Dashboard:** View scan statistics and detection results.
+- **Scan History:** Review previously scanned URLs.
+- **Google Login:** Google OAuth authentication, when configured.
+- **Performance Evaluation:** Model evaluation using standard classification metrics.
 
-- **User Registration and Login:** Allows users to create accounts and securely access the application.
-- **Google Login:** Supports Google authentication if OAuth is configured.
-- **AI-Based URL Detection:** Uses a trained Random Forest model to analyze website URLs.
-- **Phishing Risk Score:** Displays a risk score for scanned URLs.
-- **Dashboard:** Displays scanning statistics and detection information.
-- **Scan History:** Maintains records of previously scanned URLs.
-- **Input Validation:** Handles empty and invalid URL inputs.
-- **User Authentication:** Restricts dashboard access to authenticated users.
+## 🖥️ Application Screenshots
 
-## 4. Technologies Used
+Add screenshots of your running application in the `screenshots` folder.
 
-| Category | Technologies |
+| Application Page | Screenshot |
 |---|---|
-| Programming Language | Python |
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Flask |
-| Machine Learning | Scikit-learn |
-| Algorithm | Random Forest Classifier |
-| Data Processing | Pandas, NumPy |
-| Database | SQLite |
-| Authentication | Flask-Login, Authlib (Google OAuth) |
-| Model Storage | Joblib |
-| Data Visualization | Matplotlib, Seaborn |
-| Development Environment | Visual Studio Code |
+| Home Page | `screenshots/home.png` |
+| Login Page | `screenshots/login.png` |
+| Registration Page | `screenshots/register.png` |
+| Dashboard | `screenshots/dashboard.png` |
+| URL Detection | `screenshots/detection.png` |
+| Scan History | `screenshots/history.png` |
 
-## 5. Machine Learning Algorithm
+## 🧠 Machine Learning Model
 
-This project uses the **Random Forest Classifier** algorithm.
+The project uses a **Random Forest Classifier** to classify URLs.
 
-Random Forest is a supervised machine learning algorithm that combines multiple decision trees to make predictions.
-
-The model analyzes extracted URL features to identify suspicious patterns and classify URLs into two categories:
-
-- **Legitimate:** The URL is classified as non-phishing by the model.
-- **Phishing:** The URL is classified as potentially malicious by the model.
-
-The trained model is saved as:
-
-`models/phishing_model.pkl`
+The model analyzes extracted URL features and predicts whether a URL belongs to the phishing or legitimate category.
 
 ### Model Performance
 
-The current model evaluation produced the following results:
-
-| Evaluation Metric | Score |
+| Evaluation Metric | Result |
 |---|---:|
 | Accuracy | 91.47% |
 | Phishing Precision | 91.30% |
 | Phishing Recall | 90.42% |
 | Phishing F1-Score | 90.86% |
 
-*Note: These results are based on the project's current test dataset and may vary if the dataset or training configuration changes.*
+### Confusion Matrix
 
-## 6. Project Structure
+| | Predicted Legitimate | Predicted Phishing |
+|---|---:|---:|
+| Actual Legitimate | 1507 | 124 |
+| Actual Phishing | 138 | 1302 |
+
+The evaluation results are available in the `evaluation_results` directory.
+
+## 🛠️ Technologies Used
+
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
+
+**Backend**
+- Python
+- Flask
+
+**Machine Learning**
+- Scikit-learn
+- Pandas
+- NumPy
+- Random Forest
+
+**Database and Authentication**
+- SQLAlchemy
+- Flask-Login
+- Authlib (Google OAuth, when configured)
+
+**Development Tools**
+- Visual Studio Code
+- Git
+- GitHub
+
+## 📂 Project Structure
 
 ```text
 AI_Phishing_Detection_System/
 │
 ├── app.py
-├── train_model.py
-├── evaluate_model.py
-├── prepare_dataset.py
-├── inspect_dataset.py
-├── test_features.py
-├── test_prediction.py
+├── models.py
 ├── requirements.txt
-├── .env
+├── README.md
+├── .gitignore
 │
 ├── dataset/
+│   ├── Mapping_File.xlsx
 │   └── cleaned_phishing_urls.csv
 │
 ├── models/
 │   └── phishing_model.pkl
 │
-├── utils/
-│   ├── feature_extraction.py
-│   └── prediction.py
+├── evaluation_results/
+│   ├── confusion_matrix.png
+│   └── performance_metrics.png
 │
 ├── templates/
 │   ├── index.html
 │   ├── login.html
 │   ├── register.html
 │   ├── dashboard.html
-│   └── scan_history.html
+│   ├── detect.html
+│   └── history.html
 │
 ├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
+│   └── css/
+│       └── style.css
 │
-└── instance/
-    └── database files
+├── utils/
+│   ├── feature_extraction.py
+│   └── prediction.py
+│
+├── train_model.py
+├── prepare_dataset.py
+├── evaluate_model.py
+├── inspect_dataset.py
+├── test_features.py
+└── test_prediction.py
 ```
 
-*The structure above is illustrative. Keep the actual filenames and folders from your project if they differ.*
+## ⚙️ Installation and Setup
 
-## 7. Installation and Setup
-
-Follow these steps to run the project locally.
-
-### Step 1: Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/keerthingowda2506/AI_Phishing_Detection_System.git
 ```
 
-Navigate into the project folder:
+### 2. Navigate to the project directory
 
 ```bash
 cd AI_Phishing_Detection_System
 ```
 
-### Step 2: Create a Virtual Environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### Step 3: Activate the Virtual Environment
+### 4. Activate the virtual environment
 
-For Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
+.\venv\Scripts\Activate
 ```
 
-### Step 4: Install Dependencies
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Configure Environment Variables
+### 6. Configure environment variables
 
-Create or update the `.env` file with the configuration required by your application.
+Create a `.env` file in the project root and configure the required application secrets and OAuth credentials if your setup uses them.
 
-For example, configure your Flask secret key and Google OAuth credentials if Google Login is enabled.
+Do not upload `.env` or private credentials to GitHub.
 
-**Important:** Never upload your real `.env` file, passwords, secret keys, or OAuth credentials to GitHub.
-
-### Step 6: Prepare the Dataset
-
-Make sure the required phishing URL dataset is available in the `dataset/` folder.
-
-If dataset preparation is required, run:
-
-```bash
-python prepare_dataset.py
-```
-
-### Step 7: Train the Machine Learning Model
-
-```bash
-python train_model.py
-```
-
-The trained model will be saved in the `models/` folder.
-
-If the trained model is already available, you may not need to train it again.
-
-### Step 8: Run the Application
+### 7. Run the application
 
 ```bash
 python app.py
 ```
-
-### Step 9: Open the Application
 
 Open your browser and visit:
 
@@ -194,62 +182,37 @@ Open your browser and visit:
 http://127.0.0.1:5000
 ```
 
-Register an account or log in to start scanning URLs.
+## 📊 Model Evaluation
 
-## 8. How to Use the Application
+The trained model is evaluated using:
 
-1. Open the PhishGuard AI homepage.
-2. Register a new account or log in.
-3. Access the dashboard.
-4. Enter a website URL in the URL scanner.
-5. Click the Scan URL button.
-6. View the detection result and phishing risk score.
-7. Open Scan History to view previously scanned URLs.
-8. Log out after completing your session.
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Confusion Matrix
 
-## 9. Model Evaluation
+Evaluation graphs are stored in the `evaluation_results` folder.
 
-The model is evaluated using the following performance metrics:
+## 🔮 Future Enhancements
 
-- **Accuracy:** Measures the overall percentage of correct predictions.
-- **Precision:** Measures how many URLs predicted as phishing were actually phishing.
-- **Recall:** Measures how many actual phishing URLs were correctly identified.
-- **F1-Score:** Represents the balance between precision and recall.
-- **Confusion Matrix:** Displays correct and incorrect predictions.
-
-Evaluation graphs are generated using Matplotlib and Seaborn.
-
-## 10. Security Considerations
-
-- User authentication is required to access protected pages.
-- Passwords should be stored using secure password hashing.
-- Environment variables should be used for sensitive credentials.
-- User input should be validated before processing.
-- Suspicious URLs should be analyzed by the scanner rather than opened directly.
-- Machine learning predictions are not a guarantee that a website is safe.
-
-## 11. Future Enhancements
-
-- Microsoft account authentication.
-- Email notifications for phishing detections.
+- Microsoft OAuth authentication.
 - SMS-based OTP verification.
-- Admin dashboard and user management.
-- Real-time phishing threat intelligence integration.
-- Cloud deployment.
-- Improved model performance using larger and updated datasets.
+- Browser extension for real-time URL protection.
+- Improved detection using additional machine learning techniques.
+- Real-time threat intelligence integration.
 
-## 12. Conclusion
+## ⚠️ Disclaimer
 
-PhishGuard AI demonstrates how machine learning can be applied to cybersecurity to identify potentially dangerous websites.
+PhishGuard AI is an educational cybersecurity project. Its predictions are not a guarantee that a website is safe or malicious. Always verify suspicious links and avoid entering sensitive information on untrusted websites.
 
-By combining Flask web development with a Random Forest classification model, the system provides URL scanning, phishing risk assessment, user authentication, dashboard statistics, and scan history.
+## 👩‍💻 Author
 
-The project aims to improve awareness of phishing threats and help users make safer decisions while browsing the internet.
+**Project:** PhishGuard AI – AI-Based Phishing Website Detection System
+
+**GitHub Repository:**  
+https://github.com/keerthingowda2506/AI_Phishing_Detection_System
 
 ---
 
-**Project Name:** PhishGuard AI – AI-Based Phishing Website Detection System
-
-**Domain:** Artificial Intelligence and Cybersecurity
-
-**Primary Language:** Python
+⭐ If you find this project interesting, consider giving the repository a star!
