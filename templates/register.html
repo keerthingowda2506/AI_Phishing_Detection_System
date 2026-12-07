@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | PhishGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="register-page">
+
+    <div class="register-wrapper">
+
+        <!-- Left Side: Branding -->
+        <div class="register-info">
+
+            <a href="{{ url_for('home') }}" class="register-brand">
+                🛡️ PhishGuard <strong>AI</strong>
+            </a>
+
+            <div class="register-info-content">
+
+                <span class="register-label">
+                    AI-POWERED CYBERSECURITY
+                </span>
+
+                <h1>
+                    Your Security
+                    <span>Starts Here.</span>
+                </h1>
+
+                <p>
+                    Create your account and experience intelligent
+                    phishing website detection powered by Machine Learning.
+                </p>
+
+                <div class="register-benefits">
+
+                    <div>
+                        <span>✓</span>
+                        Smart URL Detection
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        AI-Based Risk Analysis
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Personal Scan History
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="register-copyright">
+                © 2026 PhishGuard AI. Stay Alert. Stay Secure.
+            </p>
+
+        </div>
+
+        <!-- Right Side: Registration Form -->
+        <div class="register-form-section">
+
+            <div class="register-card">
+
+                <div class="register-icon">
+                    🛡️
+                </div>
+
+                <p class="register-eyebrow">
+                    GET STARTED
+                </p>
+
+                <h2>Create Your Account</h2>
+
+                <p class="register-subtitle">
+                    Join PhishGuard AI and protect yourself online.
+                </p>
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="register-messages">
+                            {% for message in messages %}
+                                <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Registration Form -->
+                <form method="POST"
+                      action="{{ url_for('register') }}"
+                      class="register-form">
+
+                    <div class="register-field">
+
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            maxlength="100"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                    <div class="register-field">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            maxlength="150"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                    <div class="register-field">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required>
+
+                        <small>
+                            Password must contain at least 8 characters.
+                        </small>
+
+                    </div>
+
+                    <button type="submit" class="register-submit">
+                        Create Account
+                        <span>→</span>
+                    </button>
+
+                </form>
+                <!-- OR DIVIDER -->
+<div class="login-divider">
+    <span>OR</span>
+</div>
+
+<!-- GOOGLE REGISTRATION BUTTON -->
+<a href="{{ url_for('google_login') }}" class="google-login-btn">
+
+    <svg width="20" height="20" viewBox="0 0 48 48">
+        <path fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 3.06 13.22l7.98 6.19C12.98 13.72 18.05 9.5 24 9.5z"/>
+
+        <path fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.97 46.98 31.7 46.98 24.55z"/>
+
+        <path fill="#FBBC05"
+              d="M11.04 28.59A14.4 14.4 0 0 1 10.27 24c0-1.59.27-3.13.77-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 3.06 10.78l7.98-6.19z"/>
+
+        <path fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.89 2.3-8.18 2.3-5.95 0-11.02-4.22-12.96-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+    </svg>
+
+    <span>Continue with Google</span>
+
+</a>
+
+                <div class="register-login-link">
+
+                    Already have an account?
+
+                    <a href="{{ url_for('login') }}">
+                        Login here
+                    </a>
+
+                </div>
+
+                <a href="{{ url_for('home') }}"
+                   class="register-back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="pg-dashboard">
+
+<div class="pg-wrapper">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="pg-navbar">
+
+        <div class="pg-brand">
+            <span>🛡️</span>
+            PhishGuard
+            <strong>AI</strong>
+        </div>
+
+        <div class="pg-nav-right">
+
+            <a href="{{ url_for('dashboard') }}" class="pg-nav-active">
+                Overview
+            </a>
+
+            <a href="{{ url_for('detect') }}">
+                URL Scanner
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                Scan History
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="pg-logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- WELCOME HEADER -->
+    <header class="pg-welcome">
+
+        <div>
+            <p class="pg-eyebrow">SECURITY INTELLIGENCE</p>
+
+            <h1>
+                Welcome Back, {{ current_user.username }}!
+            </h1>
+
+            <p>
+                Monitor phishing activity and website security
+                through your AI-powered detection system.
+            </p>
+        </div>
+
+        <a href="{{ url_for('detect') }}" class="pg-primary-button">
+            + Scan New URL
+        </a>
+
+    </header>
+
+
+    <!-- DASHBOARD TABS -->
+<div class="pg-tabs">
+
+    <a href="#metrics" class="pg-tab pg-tab-active">
+        Overview
+    </a>
+
+    <a href="#analytics" class="pg-tab">
+        Analytics
+    </a>
+
+    <a href="#activity" class="pg-tab">
+        Scan Activity
+    </a>
+
+</div>
+
+
+    <!-- SECURITY METRICS -->
+    <section id="metrics" class="pg-metrics">
+
+        <div class="pg-metric-card">
+
+            <div class="pg-metric-top">
+                <span>Total Scans</span>
+                <span class="pg-metric-icon">📊</span>
+            </div>
+
+            <h2>{{ total_scans }}</h2>
+
+            <small>Websites analyzed</small>
+
+        </div>
+
+
+        <div class="pg-metric-card">
+
+            <div class="pg-metric-top">
+                <span>Phishing Detected</span>
+                <span class="pg-metric-icon">⚠️</span>
+            </div>
+
+            <h2 class="pg-red">{{ phishing_count }}</h2>
+
+            <small>Suspicious URLs identified</small>
+
+        </div>
+
+
+        <div class="pg-metric-card">
+
+            <div class="pg-metric-top">
+                <span>Legitimate Detected</span>
+                <span class="pg-metric-icon">🛡️</span>
+            </div>
+
+            <h2 class="pg-green">{{ legitimate_count }}</h2>
+
+            <small>URLs classified as legitimate</small>
+
+        </div>
+
+
+        <div class="pg-metric-card">
+
+            <div class="pg-metric-top">
+                <span>Phishing Rate</span>
+                <span class="pg-metric-icon">📈</span>
+            </div>
+
+            <h2>
+                {% if total_scans > 0 %}
+                    {{ "%.1f"|format(phishing_count / total_scans * 100) }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </h2>
+
+            <small>Share of scanned URLs classified as phishing</small>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="pg-analytics">
+
+        <div class="pg-chart-card">
+
+            <div class="pg-chart-heading">
+
+                <div>
+                    <h3>Recent Risk Scores</h3>
+                    <p>Estimated phishing probability of recent scans</p>
+                </div>
+
+                <span>📉</span>
+
+            </div>
+
+            <div class="pg-chart-container">
+                <canvas id="riskChart"></canvas>
+            </div>
+
+        </div>
+
+
+        <div class="pg-chart-card">
+
+            <div class="pg-chart-heading">
+
+                <div>
+                    <h3>Detection Distribution</h3>
+                    <p>Phishing and legitimate scan counts</p>
+                </div>
+
+                <span>📊</span>
+
+            </div>
+
+            <div class="pg-chart-container">
+                <canvas id="detectionChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENT ACTIVITY -->
+    <section id="activity" class="pg-activity">
+
+        <div class="pg-activity-heading">
+
+            <div>
+                <h3>Recent Scan Activity</h3>
+                <p>Your latest website security checks</p>
+            </div>
+
+            <a href="{{ url_for('history') }}">
+                View All →
+            </a>
+
+        </div>
+
+
+        {% if recent_scans %}
+
+        <div class="pg-table-wrapper">
+
+            <table class="pg-table">
+
+                <thead>
+                    <tr>
+                        <th>Website URL</th>
+                        <th>Detection Result</th>
+                        <th>Risk Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scan in recent_scans %}
+
+                    <tr>
+
+                        <td>{{ scan.url }}</td>
+
+                        <td>
+                            {% if scan.result == "Phishing" %}
+
+                            <span class="pg-badge pg-phishing">
+                                ⚠ Phishing
+                            </span>
+
+                            {% else %}
+
+                            <span class="pg-badge pg-legitimate">
+                                ✓ Legitimate
+                            </span>
+
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <strong>{{ "%.2f"|format(scan.risk_score) }}%</strong>
+                        </td>
+
+                        <td>
+                            {{ scan.scanned_at.strftime("%d %b %Y") }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="pg-empty">
+            <span>🔍</span>
+            <h3>No scan records yet</h3>
+            <p>Scan your first website to see your security analytics.</p>
+
+            <a href="{{ url_for('detect') }}" class="pg-primary-button">
+                Scan a Website
+            </a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="pg-footer">
+
+        <span>🛡️ PhishGuard AI</span>
+
+        <p>AI-Based Phishing Website Detection System</p>
+
+        <small>Stay Alert. Stay Secure.</small>
+
+    </footer>
+
+</div>
+
+
+
+<!-- CHART DATA -->
+<div
+    id="dashboard-chart-data"
+    data-labels='[{% for scan in recent_scans|reverse %}"{{ scan.scanned_at.strftime("%d %b %H:%M") }}"{% if not loop.last %},{% endif %}{% endfor %}]'
+    data-risks='[{% for scan in recent_scans|reverse %}{{ scan.risk_score }}{% if not loop.last %},{% endif %}{% endfor %}]'
+    data-phishing="{{ phishing_count }}"
+    data-legitimate="{{ legitimate_count }}">
+</div>
+
+<script>
+    // Read chart data from the dashboard
+    const chartData = document.getElementById("dashboard-chart-data");
+
+    const scanLabels = JSON.parse(
+        chartData.dataset.labels || "[]"
+    );
+
+    const riskValues = JSON.parse(
+        chartData.dataset.risks || "[]"
+    );
+
+    const phishingCount = Number(chartData.dataset.phishing || 0);
+    const legitimateCount = Number(chartData.dataset.legitimate || 0);
+
+    // Recent Risk Scores Chart
+    new Chart(document.getElementById("riskChart"), {
+        type: "line",
+        data: {
+            labels: scanLabels,
+            datasets: [{
+                label: "Phishing Risk (%)",
+                data: riskValues,
+                borderColor: "#315efb",
+                backgroundColor: "rgba(49, 94, 251, 0.12)",
+                fill: true,
+                tension: 0.4,
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // Detection Distribution Chart
+    new Chart(document.getElementById("detectionChart"), {
+        type: "bar",
+        data: {
+            labels: ["Phishing", "Legitimate"],
+            datasets: [{
+                label: "Number of URLs",
+                data: [phishingCount, legitimateCount],
+                backgroundColor: ["#315efb", "#8da8ff"],
+                borderRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+<script>
+    const dashboardTabs = document.querySelectorAll(".pg-tab");
+
+    dashboardTabs.forEach(tab => {
+        tab.addEventListener("click", function () {
+
+            dashboardTabs.forEach(item => {
+                item.classList.remove("pg-tab-active");
+            });
+
+            this.classList.add("pg-tab-active");
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan History | PhishGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-wrapper">
+
+    <nav class="dashboard-nav">
+
+        <div class="brand">
+            <span class="brand-icon">🛡️</span>
+            PhishGuard <strong>AI</strong>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('detect') }}">URL Scanner</a>
+            <a href="{{ url_for('history') }}" class="active">Scan History</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+
+    </nav>
+
+    <section class="history-heading">
+
+        <p class="welcome-label">SECURITY RECORDS</p>
+
+        <h1>Website Scan History</h1>
+
+        <p>Monitor and review your previously analyzed website URLs.</p>
+
+    </section>
+
+    {% set phishing_total = scans|selectattr("result", "equalto", "Phishing")|list|length %}
+    {% set legitimate_total = scans|selectattr("result", "equalto", "Legitimate")|list|length %}
+
+    <section class="history-summary">
+
+        <div class="history-summary-card">
+            <span>📊</span>
+            <div>
+                <h3>{{ scans|length }}</h3>
+                <p>Total Scans</p>
+            </div>
+        </div>
+
+        <div class="history-summary-card">
+            <span>⚠️</span>
+            <div>
+                <h3>{{ phishing_total }}</h3>
+                <p>Phishing Detected</p>
+            </div>
+        </div>
+
+        <div class="history-summary-card">
+            <span>✅</span>
+            <div>
+                <h3>{{ legitimate_total }}</h3>
+                <p>Legitimate URLs</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="history-table-section">
+
+        <div class="history-table-heading">
+
+            <div>
+                <h2>Previous Scan Records</h2>
+                <p>Review your website detection activity</p>
+            </div>
+
+            <a href="{{ url_for('detect') }}" class="history-scan-btn">
+                + Scan New URL
+            </a>
+
+        </div>
+
+        {% if scans %}
+
+        <div class="table-container">
+
+            <table class="scan-table">
+
+                <thead>
+                    <tr>
+                        <th>Scan ID</th>
+                        <th>Website URL</th>
+                        <th>Detection Result</th>
+                        <th>Risk Score</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scan in scans %}
+
+                    {% set risk_class = "risk-low" %}
+
+                    {% if scan.risk_score >= 70 %}
+                        {% set risk_class = "risk-high" %}
+                    {% elif scan.risk_score >= 40 %}
+                        {% set risk_class = "risk-medium" %}
+                    {% endif %}
+
+                    <tr>
+
+                        <td class="scan-id">#{{ scan.id }}</td>
+
+                        <td class="url-cell">{{ scan.url }}</td>
+
+                        <td>
+                            {% if scan.result == "Phishing" %}
+                                <span class="status-badge phishing-badge">
+                                    ⚠ Phishing
+                                </span>
+                            {% else %}
+                                <span class="status-badge safe-badge">
+                                    ✓ Legitimate
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="risk-cell">
+
+                            <div class="history-risk">
+
+                                <span>{{ "%.2f"|format(scan.risk_score) }}%</span>
+
+                                <div class="history-risk-track">
+    <div class="history-risk-fill {{ risk_class }}"
+         data-risk="{{ scan.risk_score }}">
+    </div>
+</div>
+
+                            </div>
+
+                        </td>
+
+                        <td class="date-cell">
+                            {{ scan.scanned_at.strftime("%d %b %Y, %H:%M") }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="history-empty-state">
+
+            <span>🔍</span>
+
+            <h3>No Scan History Available</h3>
+
+            <p>You haven't scanned any websites yet. Start your first scan now.</p>
+
+            <a href="{{ url_for('detect') }}" class="history-scan-btn">
+                Scan Your First Website
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    <div class="history-bottom-action">
+
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+        <a href="{{ url_for('detect') }}">Scan Another Website →</a>
+
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>🛡️ PhishGuard AI | AI-Based Phishing Website Detection System</p>
+        <p>Stay Alert. Stay Secure.</p>
+    </footer>
+
+</div>
+<script>
+    document.querySelectorAll(".history-risk-fill").forEach(function(bar) {
+        let risk = parseFloat(bar.dataset.risk);
+
+        if (!isNaN(risk)) {
+            risk = Math.max(0, Math.min(100, risk));
+            bar.style.width = risk + "%";
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>URL Scanner | PhishGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-wrapper">
+
+    <!-- NAVIGATION -->
+    <nav class="dashboard-nav">
+
+        <div class="brand">
+            <span class="brand-icon">🛡️</span>
+            PhishGuard <strong>AI</strong>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            <a href="{{ url_for('detect') }}" class="active">
+                URL Scanner
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                Scan History
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                Logout
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- SCANNER HEADING -->
+    <section class="scanner-heading">
+
+        <p class="welcome-label">AI SECURITY ANALYSIS</p>
+
+        <h1>Website URL Scanner 🔍</h1>
+
+        <p>
+            Analyze website URLs and identify suspicious phishing patterns
+            using our machine learning model.
+        </p>
+
+    </section>
+
+
+    <!-- URL SCANNER CARD -->
+    <section class="scanner-card">
+
+        <div class="scanner-icon">🛡️</div>
+
+        <h2>Check Website Security</h2>
+
+        <p class="scanner-description">
+            Enter the website URL you want to analyze.
+        </p>
+
+        <form method="POST" action="{{ url_for('detect') }}">
+
+            <label for="url">Website URL</label>
+
+            <div class="url-input-group">
+
+                <span class="url-input-icon">🔗</span>
+
+                <input
+                    type="url"
+                    id="url"
+                    name="url"
+                    placeholder="https://www.example.com"
+                    maxlength="2048"
+                    required
+                    value="{{ request.form.get('url', '') }}"
+                >
+
+                <button type="submit" class="scan-button">
+                    🔍 Analyze Website
+                </button>
+
+            </div>
+
+            <p class="input-help">
+                Enter the complete website address you want to check.
+            </p>
+
+        </form>
+
+    </section>
+
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+
+    <div class="scanner-error">
+
+        <strong>⚠️ Analysis Error</strong>
+
+        <p>{{ error }}</p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- SCAN RESULT -->
+    {% if result %}
+
+    <section class="scan-result-card">
+
+        <!-- RESULT HEADING -->
+        <div class="result-heading">
+
+            <div>
+                <p class="welcome-label">ANALYSIS COMPLETED</p>
+
+                <h2>Scan Result</h2>
+            </div>
+
+            <span class="result-icon">📊</span>
+
+        </div>
+
+
+        <!-- SCANNED WEBSITE -->
+        <div class="scanned-website">
+
+            <span>Analyzed Website</span>
+
+            <p>{{ result.url }}</p>
+
+        </div>
+
+
+        <!-- DETECTION STATUS -->
+        {% if result.result == "Phishing" %}
+
+        <div class="detection-status phishing-status">
+
+            <span class="status-symbol">⚠️</span>
+
+            <div>
+                <h3>Phishing Website Detected</h3>
+
+                <p>
+                    Suspicious URL patterns were identified.
+                    Avoid sharing personal information.
+                </p>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="detection-status legitimate-status">
+
+            <span class="status-symbol">✓</span>
+
+            <div>
+                <h3>Legitimate Pattern Detected</h3>
+
+                <p>
+                    No phishing pattern was detected by the model.
+                </p>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- RISK ANALYSIS -->
+        <div class="risk-section">
+
+            <div class="risk-heading">
+
+                <span>Estimated Phishing Risk</span>
+
+                <strong>
+                    {{ "%.2f"|format(result.risk_score) }}%
+                </strong>
+
+            </div>
+
+
+            <!-- RISK CATEGORY -->
+            {% if result.risk_score >= 70 %}
+
+            <p class="risk-category high-risk">
+                HIGH RISK - Exercise extreme caution
+            </p>
+
+            {% elif result.risk_score >= 40 %}
+
+            <p class="risk-category medium-risk">
+                MEDIUM RISK - Verify this website carefully
+            </p>
+
+            {% else %}
+
+            <p class="risk-category low-risk">
+                LOW ESTIMATED RISK - Still verify the website
+            </p>
+
+            {% endif %}
+
+
+            <!-- RISK PROGRESS BAR -->
+            {% if result.result == "Phishing" %}
+
+            <progress
+                class="risk-progress-bar phishing-meter"
+                value="{{ result.risk_score }}"
+                max="100">
+            </progress>
+
+            {% else %}
+
+            <progress
+                class="risk-progress-bar legitimate-meter"
+                value="{{ result.risk_score }}"
+                max="100">
+            </progress>
+
+            {% endif %}
+
+
+            <p class="risk-note">
+                This score represents the model's estimated phishing
+                probability, not a guarantee of website safety.
+            </p>
+
+        </div>
+
+
+        <!-- SECURITY RECOMMENDATIONS -->
+        <div class="security-recommendation">
+
+            <h3>🛡️ Security Recommendations</h3>
+
+            {% if result.result == "Phishing" %}
+
+            <ul>
+                <li>Do not enter passwords or personal information.</li>
+
+                <li>Avoid downloading files from this website.</li>
+
+                <li>Verify the website through its official domain.</li>
+
+                <li>Do not click suspicious links from messages or emails.</li>
+            </ul>
+
+            {% else %}
+
+            <ul>
+                <li>Check that the domain name is spelled correctly.</li>
+
+                <li>Use HTTPS and verify the website address.</li>
+
+                <li>Avoid sharing sensitive information unnecessarily.</li>
+
+                <li>Remember that an AI prediction cannot guarantee safety.</li>
+            </ul>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- RESULT ACTIONS -->
+        <div class="result-actions">
+
+            <a href="{{ url_for('detect') }}" class="scan-again-btn">
+                Scan Another URL
+            </a>
+
+            <a href="{{ url_for('history') }}" class="history-btn">
+                View Scan History →
+            </a>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- SECURITY INFORMATION -->
+    <section class="scanner-information">
+
+        <div class="information-card">
+
+            <span>🤖</span>
+
+            <h3>AI-Powered Analysis</h3>
+
+            <p>
+                Machine learning analyzes URL features
+                to identify suspicious patterns.
+            </p>
+
+        </div>
+
+
+        <div class="information-card">
+
+            <span>⚡</span>
+
+            <h3>Quick Detection</h3>
+
+            <p>
+                Get a prediction and estimated risk score
+                after submitting a URL.
+            </p>
+
+        </div>
+
+
+        <div class="information-card">
+
+            <span>📋</span>
+
+            <h3>Scan History</h3>
+
+            <p>
+                Review your previous website analysis
+                results anytime.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+        <p>
+            🛡️ PhishGuard AI |
+            AI-Based Phishing Website Detection System
+        </p>
+
+        <p>Stay Alert. Stay Secure.</p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Smart Phishing Protection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation Bar -->
+    <nav class="home-navbar">
+
+        <a href="{{ url_for('home') }}" class="home-logo">
+            <span class="home-logo-icon">🛡️</span>
+            PhishGuard <strong>AI</strong>
+        </a>
+
+        <div class="home-nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+
+        <div class="home-nav-actions">
+
+            <!-- Login Button -->
+            <a href="{{ url_for('login') }}" class="home-login-btn">
+                Login
+            </a>
+
+            <!-- Register Button -->
+            <a href="{{ url_for('register') }}" class="home-register-btn">
+                Get Started →
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+
+        <div class="home-hero-content">
+
+            <div class="home-trust-label">
+                <span>✦</span> AI-POWERED CYBERSECURITY PLATFORM
+            </div>
+
+            <h1>
+                Browse Smarter.
+                <span>Stay Safer.</span>
+                Stop Phishing.
+            </h1>
+
+            <p class="home-hero-description">
+                Protect yourself from suspicious websites with
+                intelligent URL analysis. PhishGuard AI uses
+                Machine Learning to identify potential phishing
+                threats before you visit them.
+            </p>
+
+            <div class="home-hero-buttons">
+
+                <!-- Changed: Scanner now redirects to Login -->
+                <a href="{{ url_for('login') }}"
+                   class="home-primary-btn">
+                    Start URL Detection
+                    <span>→</span>
+                </a>
+
+                <a href="#features" class="home-secondary-btn">
+                    Explore Features
+                </a>
+
+            </div>
+
+            <div class="home-trust-points">
+                <span>✓ AI-Based Detection</span>
+                <span>✓ Risk Assessment</span>
+                <span>✓ Scan History</span>
+            </div>
+
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="home-hero-visual">
+
+            <div class="security-visual-card">
+
+                <div class="security-card-top">
+                    <div class="security-card-title">
+                        <span>🛡️</span>
+                        Security Overview
+                    </div>
+
+                    <span class="security-live">
+                        ● AI POWERED
+                    </span>
+                </div>
+
+                <div class="security-shield">
+                    🛡️
+                </div>
+
+                <h2>Stay One Step Ahead</h2>
+
+                <p>
+                    Analyze website URLs and identify
+                    potential phishing indicators.
+                </p>
+
+                <div class="security-check-list">
+
+                    <div>
+                        <span>✓</span>
+                        URL Feature Analysis
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Machine Learning Prediction
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Risk Score Assessment
+                    </div>
+
+                </div>
+
+                <div class="security-card-footer">
+                    <span>PhishGuard AI</span>
+                    <span>Smart Protection</span>
+                </div>
+
+            </div>
+
+            <div class="floating-security-badge">
+                <span>🔒</span>
+                Intelligent URL Analysis
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="home-features" id="features">
+
+        <div class="home-section-heading">
+
+            <p>OUR CAPABILITIES</p>
+
+            <h2>Powerful Features for Safer Browsing</h2>
+
+            <span>
+                Smart technology designed to help identify
+                suspicious websites.
+            </span>
+
+        </div>
+
+        <div class="home-feature-grid">
+
+            <div class="home-feature-card">
+                <div class="home-feature-icon">🔍</div>
+
+                <h3>URL Detection</h3>
+
+                <p>
+                    Analyze website URLs to identify
+                    characteristics commonly associated
+                    with phishing websites.
+                </p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="home-feature-icon">🤖</div>
+
+                <h3>AI Analysis</h3>
+
+                <p>
+                    Use a trained Machine Learning model
+                    to classify website URLs as phishing
+                    or legitimate.
+                </p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="home-feature-icon">📊</div>
+
+                <h3>Risk Assessment</h3>
+
+                <p>
+                    View an estimated phishing risk score
+                    to better understand the potential
+                    threat associated with a URL.
+                </p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="home-feature-icon">📋</div>
+
+                <h3>Scan History</h3>
+
+                <p>
+                    Review previously analyzed URLs
+                    and monitor your detection activity
+                    from your personal dashboard.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- How It Works -->
+    <section class="home-how" id="how-it-works">
+
+        <div class="home-section-heading">
+
+            <p>SIMPLE PROCESS</p>
+
+            <h2>How PhishGuard AI Works</h2>
+
+            <span>
+                Analyze suspicious website URLs in three simple steps.
+            </span>
+
+        </div>
+
+        <div class="home-steps">
+
+            <div class="home-step">
+                <div class="home-step-number">01</div>
+
+                <h3>Enter Website URL</h3>
+
+                <p>
+                    Copy and enter the website address
+                    you want to analyze.
+                </p>
+            </div>
+
+            <div class="home-step">
+                <div class="home-step-number">02</div>
+
+                <h3>AI-Powered Analysis</h3>
+
+                <p>
+                    Our trained ML model analyzes URL
+                    features and predicts its category.
+                </p>
+            </div>
+
+            <div class="home-step">
+                <div class="home-step-number">03</div>
+
+                <h3>View Detection Result</h3>
+
+                <p>
+                    Review the prediction and estimated
+                    risk score before deciding what to do.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="home-about" id="about">
+
+        <div class="home-about-content">
+
+            <p>ABOUT PHISHGUARD AI</p>
+
+            <h2>Making the Digital World Safer</h2>
+
+            <span>
+                PhishGuard AI is an AI-based phishing website
+                detection project designed to help users recognize
+                potentially malicious URLs using Machine Learning.
+                It provides an accessible way to analyze website
+                addresses and understand potential online risks.
+            </span>
+
+            <!-- Changed: Scanner now redirects to Login -->
+            <a href="{{ url_for('login') }}" class="home-primary-btn">
+                Try URL Scanner →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+
+        <div class="home-footer-brand">
+            🛡️ PhishGuard <strong>AI</strong>
+        </div>
+
+        <p>
+            AI-Based Phishing Website Detection System
+        </p>
+
+        <p>
+            © 2026 PhishGuard AI. Stay Alert. Stay Secure.
+        </p>
+
+    </footer>
+
+</body>
+</html>
